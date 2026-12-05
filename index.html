@@ -13,115 +13,310 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg1:#f4f8f6;--bg2:#dcece8;--sea:#7fb7ad;--deep:#3f7f76;--ink:#2d4440;--soft:#6d8580}
+:root{--bg1:#f4f8f6;--bg2:#dcece8;--sea:#7fb7ad;--deep:#3f7f76;--ink:#2d4440;--soft:#6d8580;--card:#ffffffcc}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
-body{font-family:Heebo,system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 100%);
- display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-height:100dvh;overflow:hidden;
- padding:calc(env(safe-area-inset-top) + 40px) 24px calc(env(safe-area-inset-bottom) + 20px)}
+body{font-family:Heebo,system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 100%);min-height:100dvh;overflow:hidden}
+button{font-family:inherit;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.view{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;
+ padding:calc(env(safe-area-inset-top) + 28px) 22px calc(env(safe-area-inset-bottom) + 18px)}
+.view.on{display:flex}
+.top{width:100%;max-width:520px;display:flex;align-items:center;justify-content:space-between;min-height:44px}
+.back{border:0;background:transparent;color:var(--deep);font-size:17px;padding:10px 4px;min-height:44px}
+.top h2{font-weight:400;font-size:22px;color:var(--deep)}
+.wave{position:fixed;left:0;right:0;bottom:0;height:110px;z-index:-1;opacity:.55;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* בית */
+#home{justify-content:space-between}
 header{text-align:center}
-h1{font-weight:300;font-size:52px;letter-spacing:1px;color:var(--deep);line-height:1}
+h1{font-weight:300;font-size:52px;color:var(--deep);line-height:1}
 .hello{margin-top:10px;font-size:18px;color:var(--soft);font-weight:300}
-main{display:flex;flex-direction:column;align-items:center;gap:28px}
-.orb{position:relative;width:220px;height:220px;border:0;border-radius:50%;cursor:pointer;
+.mid{display:flex;flex-direction:column;align-items:center;gap:22px}
+.orb{position:relative;width:200px;height:200px;border:0;border-radius:50%;
  background:radial-gradient(circle at 35% 30%,#bfe0d9,var(--sea) 60%,var(--deep));
- box-shadow:0 20px 50px rgba(63,127,118,.35);color:#fff;font:400 22px Heebo,sans-serif;
- animation:breathe 8s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
-.orb::before,.orb::after{content:"";position:absolute;inset:-18px;border-radius:50%;border:1.5px solid rgba(127,183,173,.45);animation:ring 8s ease-in-out infinite}
-.orb::after{inset:-40px;border-color:rgba(127,183,173,.25);animation-delay:.6s}
-.orb:focus-visible{outline:3px solid var(--deep);outline-offset:50px}
+ box-shadow:0 20px 50px rgba(63,127,118,.35);color:#fff;font-size:21px;animation:breathe 8s ease-in-out infinite}
+.orb::before,.orb::after{content:"";position:absolute;inset:-16px;border-radius:50%;border:1.5px solid rgba(127,183,173,.45);animation:ring 8s ease-in-out infinite}
+.orb::after{inset:-36px;border-color:rgba(127,183,173,.25);animation-delay:.6s}
 @keyframes breathe{0%,100%{transform:scale(.94)}50%{transform:scale(1.04)}}
 @keyframes ring{0%,100%{transform:scale(.95);opacity:.6}50%{transform:scale(1.06);opacity:1}}
-body.speaking .orb{animation-duration:2.2s}
-body.speaking .orb::before,body.speaking .orb::after{animation-duration:2.2s}
+body.speaking .orb,body.speaking .orb::before,body.speaking .orb::after{animation-duration:2.2s}
 body.listening .orb{animation-duration:5s}
 body.connecting .orb{opacity:.8;animation-duration:1.6s}
-.status{min-height:28px;font-size:19px;color:var(--soft);font-weight:300;text-align:center}
-.end{display:none;border:1.5px solid var(--sea);background:transparent;color:var(--deep);
- font:400 17px Heebo,sans-serif;padding:12px 34px;border-radius:30px;cursor:pointer;min-height:44px}
+.status{min-height:26px;font-size:18px;color:var(--soft);font-weight:300;text-align:center}
+.end{display:none;border:1.5px solid var(--sea);background:transparent;color:var(--deep);font-size:17px;padding:10px 30px;border-radius:30px;min-height:44px}
 body.live .end{display:block}
+body.live .tools{visibility:hidden}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;max-width:420px}
+.tool{border:0;background:var(--card);border-radius:18px;padding:14px 6px;min-height:76px;color:var(--deep);font-size:15px;
+ box-shadow:0 4px 14px rgba(63,127,118,.12);display:flex;flex-direction:column;align-items:center;gap:6px}
+.tool svg{width:26px;height:26px;stroke:var(--deep);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 footer{text-align:center;font-size:13px;color:var(--soft);line-height:1.6}
 footer a{color:var(--deep)}
-.wave{position:fixed;left:0;right:0;bottom:0;height:120px;z-index:-1;opacity:.55}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+
+/* צ'אט */
+.msgs{flex:1;width:100%;max-width:520px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:14px 2px}
+.m{max-width:82%;padding:10px 14px;border-radius:18px;font-size:16px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.ai{align-self:flex-start;background:var(--card);border-bottom-right-radius:6px}
+.m.me{align-self:flex-end;background:var(--deep);color:#fff;border-bottom-left-radius:6px}
+.m.note{align-self:center;background:transparent;color:var(--soft);font-size:14px}
+.typing{align-self:flex-start;color:var(--soft);font-size:14px;display:none}
+.typing.on{display:block}
+form.bar{width:100%;max-width:520px;display:flex;gap:8px}
+form.bar textarea{flex:1;resize:none;border:1.5px solid var(--sea);border-radius:22px;padding:11px 16px;font:16px Heebo,sans-serif;color:var(--ink);background:#fff;max-height:120px}
+form.bar textarea:focus{outline:2px solid var(--deep);outline-offset:1px}
+form.bar button{border:0;background:var(--deep);color:#fff;border-radius:22px;padding:0 20px;font-size:16px;min-height:46px}
+form.bar button:disabled{opacity:.5}
+
+/* נשימה */
+#breathe{justify-content:space-between}
+.bwrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px}
+.bcirc{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d4ebe6,var(--sea));
+ box-shadow:0 0 0 18px rgba(127,183,173,.18),0 0 0 40px rgba(127,183,173,.1);transform:scale(.7)}
+.bword{font-size:28px;font-weight:300;color:var(--deep);min-height:40px}
+.bsub{font-size:16px;color:var(--soft);min-height:24px}
+.big{border:0;background:var(--deep);color:#fff;border-radius:30px;padding:12px 40px;font-size:18px;min-height:48px}
+.ghost{background:transparent;border:1.5px solid var(--sea);color:var(--deep)}
+
+/* מצב רוח */
+.mwrap{flex:1;width:100%;max-width:520px;display:flex;flex-direction:column;align-items:center;gap:22px;padding-top:16px;overflow-y:auto}
+.q{font-size:22px;font-weight:300;color:var(--deep);text-align:center}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%}
+.lvl{border:0;border-radius:16px;padding:14px 2px;min-height:84px;font-size:14px;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--card)}
+.lvl i{width:26px;height:26px;border-radius:50%;display:block}
+.lvl.sel{outline:2.5px solid var(--deep)}
+.mnote{font-size:16px;color:var(--soft);text-align:center;min-height:24px;line-height:1.6}
+.week{width:100%;background:var(--card);border-radius:18px;padding:16px}
+.week h3{font-size:15px;font-weight:400;color:var(--soft);margin-bottom:12px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;font-size:12px;color:var(--soft)}
+.days i{width:22px;height:22px;border-radius:50%;display:block;margin:0 auto 6px;background:#e3ece9}
+.priv{font-size:13px;color:var(--soft);text-align:center}
+.help{display:none;background:var(--card);border-radius:18px;padding:14px 16px;font-size:15px;line-height:1.6;text-align:center}
+.help.on{display:block}
+.help a{color:var(--deep)}
 </style>
 </head>
 <body>
-<header>
-  <h1>גל</h1>
-  <p class="hello" id="hello">היי שיר, אני כאן כשתצטרכי</p>
-</header>
 
-<main>
-  <button class="orb" id="orb" aria-label="לדבר עם גל"><span id="orbText">לדבר עם גל</span></button>
-  <p class="status" id="status" aria-live="polite"></p>
-  <button class="end" id="end">לסיים את השיחה</button>
-</main>
+<!-- בית -->
+<section class="view on" id="home">
+  <header>
+    <h1>גל</h1>
+    <p class="hello" id="hello">היי שיר, אני כאן כשתצטרכי</p>
+  </header>
+  <div class="mid">
+    <button class="orb" id="orb" aria-label="לדבר עם גל"><span id="orbText">לדבר עם גל</span></button>
+    <p class="status" id="status" aria-live="polite"></p>
+    <button class="end" id="end">לסיים את השיחה</button>
+  </div>
+  <div class="tools">
+    <button class="tool" data-go="chat"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>לכתוב לגל</button>
+    <button class="tool" data-go="breathe"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="8.5"/></svg>לנשום דקה</button>
+    <button class="tool" data-go="mood"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>איך אני היום</button>
+  </div>
+  <footer>
+    גל היא ליווי, לא תחליף לטיפול.<br>
+    בשעת מצוקה: ער"ן <a href="tel:1201">1201</a> · חירום: מד"א <a href="tel:101">101</a>
+  </footer>
+</section>
 
-<footer>
-  גל היא ליווי, לא תחליף לטיפול.<br>
-  בשעת מצוקה: ער"ן <a href="tel:1201">1201</a> · חירום: מד"א <a href="tel:101">101</a>
-</footer>
+<!-- צ'אט -->
+<section class="view" id="chat">
+  <div class="top"><h2>לכתוב לגל</h2><button class="back" data-back>חזרה</button></div>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <p class="typing" id="typing">גל כותבת…</p>
+  <form class="bar" id="bar">
+    <textarea id="txt" rows="1" placeholder="מה עובר עלייך?" aria-label="הודעה לגל"></textarea>
+    <button id="send" type="submit">שליחה</button>
+  </form>
+</section>
 
-<svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-  <path fill="#b7d8d1" d="M0 60 C240 20 480 100 720 60 C960 20 1200 100 1440 60 V120 H0Z"/>
-  <path fill="#9fcac1" opacity=".7" d="M0 85 C260 55 520 115 760 85 C1000 55 1220 110 1440 85 V120 H0Z"/>
+<!-- נשימה -->
+<section class="view" id="breathe">
+  <div class="top"><h2>לנשום דקה</h2><button class="back" data-back>חזרה</button></div>
+  <div class="bwrap">
+    <div class="bcirc" id="bcirc"></div>
+    <div style="text-align:center">
+      <p class="bword" id="bword">כשתהיי מוכנה</p>
+      <p class="bsub" id="bsub">שאיפה דרך האף, נשיפה ארוכה דרך הפה</p>
+    </div>
+    <button class="big" id="bgo">להתחיל</button>
+  </div>
+</section>
+
+<!-- מצב רוח -->
+<section class="view" id="mood">
+  <div class="top"><h2>איך אני היום</h2><button class="back" data-back>חזרה</button></div>
+  <div class="mwrap">
+    <p class="q">איך את מרגישה עכשיו?</p>
+    <div class="scale" id="scale"></div>
+    <p class="mnote" id="mnote"></p>
+    <div class="help" id="help">
+      נשמע שקשה מאוד עכשיו. את לא צריכה לעבור את זה לבד.<br>
+      אפשר לדבר עם גל, עם הפסיכולוגית שלך, או עם ער"ן בטלפון <a href="tel:1201">1201</a> (24/7).<br>
+      <button class="big" style="margin-top:12px" id="toTalk">לדבר עם גל</button>
+    </div>
+    <div class="week"><h3>השבוע שלי</h3><div class="days" id="days"></div></div>
+    <p class="priv">נשמר רק בטלפון הזה. אף אחד אחר לא רואה.</p>
+  </div>
+</section>
+
+<svg class="wave" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+  <path fill="#b7d8d1" d="M0 55 C240 18 480 92 720 55 C960 18 1200 92 1440 55 V110 H0Z"/>
+  <path fill="#9fcac1" opacity=".7" d="M0 78 C260 50 520 106 760 78 C1000 50 1220 102 1440 78 V110 H0Z"/>
 </svg>
 
 <script src="eleven.js"></script>
 <script>
 {
 const AGENT_ID = "agent_4001m8w6jg6aft7v4f794g83fzc7";
-const body = document.body, orb = document.getElementById("orb"), orbText = document.getElementById("orbText"),
-      status = document.getElementById("status"), endBtn = document.getElementById("end"), hello = document.getElementById("hello");
-let conv = null, busy = false;
+const $ = id => document.getElementById(id);
+const body = document.body;
+
+/* ניווט */
+function show(id){
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === id));
+  if (id !== "breathe") stopBreath();
+  if (id === "chat") openChat();
+  if (id === "mood") renderMood();
+}
+document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => show(b.dataset.go)));
+document.querySelectorAll("[data-back]").forEach(b => b.addEventListener("click", () => { closeChat(); show("home"); }));
 
 const h = new Date().getHours();
-hello.textContent = h < 5 ? "לילה שקט, שיר. אני כאן" : h < 12 ? "בוקר טוב שיר, אני כאן" : h < 18 ? "היי שיר, אני כאן כשתצטרכי" : "ערב טוב שיר, אני כאן";
+$("hello").textContent = h < 5 ? "לילה שקט, שיר. אני כאן" : h < 12 ? "בוקר טוב שיר, אני כאן" : h < 18 ? "היי שיר, אני כאן כשתצטרכי" : "ערב טוב שיר, אני כאן";
 
-function setState(s, text, orbLabel) {
-  body.className = s;
-  status.textContent = text || "";
-  if (orbLabel) orbText.textContent = orbLabel;
+/* שיחה קולית */
+let voice = null, busy = false;
+function vState(s, text, label){
+  body.className = s; $("status").textContent = text || "";
+  if (label !== undefined) $("orbText").textContent = label;
 }
-
-async function start() {
-  if (busy || conv) return;
+async function startVoice(){
+  if (busy || voice) return;
   busy = true;
-  setState("connecting live", "מתחברת…", "רגע…");
+  vState("connecting live", "מתחברת…", "רגע…");
+  try { await navigator.mediaDevices.getUserMedia({ audio: true }); }
+  catch (e) { busy = false; vState("", "צריך לאשר גישה למיקרופון כדי לדבר עם גל", "לדבר עם גל"); return; }
   try {
-    await navigator.mediaDevices.getUserMedia({ audio: true });
-  } catch (e) {
-    busy = false;
-    setState("", "צריך לאשר גישה למיקרופון כדי לדבר עם גל", "לדבר עם גל");
-    return;
-  }
-  try {
-    conv = await ElevenLabsClient.Conversation.startSession({
+    voice = await ElevenLabsClient.Conversation.startSession({
       agentId: AGENT_ID,
-      onConnect: () => setState("listening live", "גל מקשיבה", "אני מקשיבה"),
-      onModeChange: ({ mode }) => {
-        if (!conv) return;
-        mode === "speaking" ? setState("speaking live", "גל מדברת", "") : setState("listening live", "גל מקשיבה", "אני מקשיבה");
-      },
-      onDisconnect: () => { conv = null; setState("", "השיחה הסתיימה. אפשר לחזור מתי שתרצי", "לדבר עם גל"); },
-      onError: () => { setState("", "משהו השתבש בחיבור. נסי שוב בעוד רגע", "לדבר עם גל"); }
+      onConnect: () => vState("listening live", "גל מקשיבה", "אני מקשיבה"),
+      onModeChange: ({ mode }) => { if (!voice) return;
+        mode === "speaking" ? vState("speaking live", "גל מדברת", "") : vState("listening live", "גל מקשיבה", "אני מקשיבה"); },
+      onDisconnect: () => { voice = null; vState("", "השיחה הסתיימה. אפשר לחזור מתי שתרצי", "לדבר עם גל"); },
+      onError: () => vState("", "משהו השתבש בחיבור. נסי שוב בעוד רגע", "לדבר עם גל")
     });
-  } catch (e) {
-    conv = null;
-    setState("", "לא הצלחתי להתחבר. בדקי את האינטרנט ונסי שוב", "לדבר עם גל");
-  }
+  } catch (e) { voice = null; vState("", "לא הצלחתי להתחבר. בדקי את האינטרנט ונסי שוב", "לדבר עם גל"); }
   busy = false;
 }
-
-async function stop() {
-  const c = conv; conv = null;
-  setState("", "השיחה הסתיימה. אפשר לחזור מתי שתרצי", "לדבר עם גל");
+async function stopVoice(){
+  const c = voice; voice = null;
+  vState("", "השיחה הסתיימה. אפשר לחזור מתי שתרצי", "לדבר עם גל");
   if (c) { try { await c.endSession(); } catch (e) {} }
 }
+$("orb").addEventListener("click", () => { if (!voice) startVoice(); });
+$("end").addEventListener("click", stopVoice);
 
-orb.addEventListener("click", () => { if (!conv) start(); });
-endBtn.addEventListener("click", stop);
+/* צ'אט בכתיבה */
+let chat = null, chatBusy = false;
+const msgs = $("msgs"), txt = $("txt"), send = $("send"), typing = $("typing");
+function addMsg(text, who){
+  const d = document.createElement("div");
+  d.className = "m " + who; d.textContent = text;
+  msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight;
+}
+async function openChat(){
+  if (chat || chatBusy) return;
+  chatBusy = true; msgs.innerHTML = ""; send.disabled = true;
+  addMsg("מתחברת…", "note");
+  try {
+    chat = await ElevenLabsClient.Conversation.startSession({
+      agentId: AGENT_ID,
+      textOnly: true,
+      onConnect: () => { msgs.innerHTML = ""; send.disabled = false; },
+      onMessage: (m) => {
+        if ((m.role || m.source) === "user") return;
+        typing.classList.remove("on");
+        if (m.message) addMsg(ElevenLabsClient.stripAudioTags ? ElevenLabsClient.stripAudioTags(m.message) : m.message, "ai");
+      },
+      onDisconnect: () => { chat = null; typing.classList.remove("on"); send.disabled = true;
+        if ($("chat").classList.contains("on")) addMsg("השיחה נסגרה. אפשר לחזור ולפתוח שוב", "note"); },
+      onError: () => { typing.classList.remove("on"); addMsg("משהו השתבש. נסי שוב בעוד רגע", "note"); }
+    });
+  } catch (e) { chat = null; msgs.innerHTML = ""; addMsg("לא הצלחתי להתחבר. בדקי את האינטרנט ונסי שוב", "note"); }
+  chatBusy = false;
+}
+async function closeChat(){
+  const c = chat; chat = null;
+  if (c) { try { await c.endSession(); } catch (e) {} }
+}
+$("bar").addEventListener("submit", e => {
+  e.preventDefault();
+  const t = txt.value.trim();
+  if (!t || !chat) return;
+  addMsg(t, "me"); txt.value = ""; txt.style.height = "";
+  typing.classList.add("on");
+  try { chat.sendUserMessage(t); } catch (err) { typing.classList.remove("on"); addMsg("ההודעה לא נשלחה. נסי שוב", "note"); }
+});
+txt.addEventListener("input", () => { txt.style.height = "auto"; txt.style.height = Math.min(txt.scrollHeight, 120) + "px"; });
+txt.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && window.matchMedia("(pointer:fine)").matches) { e.preventDefault(); $("bar").requestSubmit(); } });
+
+/* נשימה: 4 שניות שאיפה, 6 שניות נשיפה, 6 סבבים = דקה */
+let bTimer = null, bRunning = false;
+const bcirc = $("bcirc"), bword = $("bword"), bsub = $("bsub"), bgo = $("bgo");
+function stopBreath(){
+  clearTimeout(bTimer); bRunning = false;
+  bcirc.style.transition = "transform 1s ease"; bcirc.style.transform = "scale(.7)";
+  bword.textContent = "כשתהיי מוכנה"; bsub.textContent = "שאיפה דרך האף, נשיפה ארוכה דרך הפה";
+  bgo.textContent = "להתחיל"; bgo.classList.remove("ghost");
+}
+function breathCycle(n){
+  if (!bRunning) return;
+  if (n >= 6) { bRunning = false; bword.textContent = "כל הכבוד"; bsub.textContent = "דקה שלמה רק בשבילך"; bgo.textContent = "עוד דקה"; bgo.classList.remove("ghost");
+    bcirc.style.transition = "transform 1.5s ease"; bcirc.style.transform = "scale(.7)"; return; }
+  bword.textContent = "שאיפה"; bsub.textContent = "סבב " + (n + 1) + " מתוך 6";
+  bcirc.style.transition = "transform 4s ease-in-out"; bcirc.style.transform = "scale(1.15)";
+  bTimer = setTimeout(() => {
+    if (!bRunning) return;
+    bword.textContent = "נשיפה";
+    bcirc.style.transition = "transform 6s ease-in-out"; bcirc.style.transform = "scale(.7)";
+    bTimer = setTimeout(() => breathCycle(n + 1), 6000);
+  }, 4000);
+}
+bgo.addEventListener("click", () => {
+  if (bRunning) { stopBreath(); return; }
+  bRunning = true; bgo.textContent = "לעצור"; bgo.classList.add("ghost"); breathCycle(0);
+});
+
+/* מצב רוח – נשמר רק במכשיר */
+const LV = [
+  { t: "קשה מאוד", c: "#8a9bb5" }, { t: "קשה", c: "#a9bfcf" }, { t: "בסדר", c: "#cfdcd6" },
+  { t: "טוב", c: "#a8d5c6" }, { t: "טוב מאוד", c: "#7fb7ad" }
+];
+const NOTE = ["", "תודה שעצרת לבדוק עם עצמך. אולי דקת נשימה תעזור?", "בסדר זה גם בסדר. יום אחד בכל פעם.",
+  "שמחה לשמוע. שווה לשים לב מה עזר היום.", "איזה יופי. תזכרי את הרגע הזה."];
+function todayKey(d = new Date()){ return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+function load(){ try { return JSON.parse(localStorage.getItem("gal-mood") || "{}"); } catch (e) { return {}; } }
+function save(o){ try { localStorage.setItem("gal-mood", JSON.stringify(o)); } catch (e) {} }
+function renderMood(){
+  const data = load(), today = data[todayKey()];
+  $("scale").innerHTML = LV.map((l, i) =>
+    '<button class="lvl' + (today === i ? " sel" : "") + '" data-l="' + i + '"><i style="background:' + l.c + '"></i>' + l.t + "</button>").join("");
+  $("scale").querySelectorAll(".lvl").forEach(b => b.addEventListener("click", () => pick(+b.dataset.l)));
+  $("mnote").textContent = today === undefined ? "" : NOTE[today];
+  $("help").classList.toggle("on", today === 0);
+  const names = ["א'", "ב'", "ג'", "ד'", "ה'", "ו'", "ש'"];
+  let html = "";
+  for (let k = 6; k >= 0; k--) {
+    const d = new Date(); d.setDate(d.getDate() - k);
+    const v = data[todayKey(d)];
+    html += "<div><i" + (v !== undefined ? ' style="background:' + LV[v].c + '"' : "") + "></i>" + names[d.getDay()] + "</div>";
+  }
+  $("days").innerHTML = html;
+}
+function pick(i){ const d = load(); d[todayKey()] = i; save(d); renderMood(); }
+$("toTalk").addEventListener("click", () => { show("home"); startVoice(); });
 }
 </script>
 </body>
