@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e9f3f1">
+<title>גל</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="גל">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#f4f8f6;--bg2:#dcece8;--sea:#7fb7ad;--deep:#3f7f76;--ink:#2d4440;--soft:#6d8580}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:Heebo,system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 100%);
+ display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-height:100dvh;overflow:hidden;
+ padding:calc(env(safe-area-inset-top) + 40px) 24px calc(env(safe-area-inset-bottom) + 20px)}
+header{text-align:center}
+h1{font-weight:300;font-size:52px;letter-spacing:1px;color:var(--deep);line-height:1}
+.hello{margin-top:10px;font-size:18px;color:var(--soft);font-weight:300}
+main{display:flex;flex-direction:column;align-items:center;gap:28px}
+.orb{position:relative;width:220px;height:220px;border:0;border-radius:50%;cursor:pointer;
+ background:radial-gradient(circle at 35% 30%,#bfe0d9,var(--sea) 60%,var(--deep));
+ box-shadow:0 20px 50px rgba(63,127,118,.35);color:#fff;font:400 22px Heebo,sans-serif;
+ animation:breathe 8s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.orb::before,.orb::after{content:"";position:absolute;inset:-18px;border-radius:50%;border:1.5px solid rgba(127,183,173,.45);animation:ring 8s ease-in-out infinite}
+.orb::after{inset:-40px;border-color:rgba(127,183,173,.25);animation-delay:.6s}
+.orb:focus-visible{outline:3px solid var(--deep);outline-offset:50px}
+@keyframes breathe{0%,100%{transform:scale(.94)}50%{transform:scale(1.04)}}
+@keyframes ring{0%,100%{transform:scale(.95);opacity:.6}50%{transform:scale(1.06);opacity:1}}
+body.speaking .orb{animation-duration:2.2s}
+body.speaking .orb::before,body.speaking .orb::after{animation-duration:2.2s}
+body.listening .orb{animation-duration:5s}
+body.connecting .orb{opacity:.8;animation-duration:1.6s}
+.status{min-height:28px;font-size:19px;color:var(--soft);font-weight:300;text-align:center}
+.end{display:none;border:1.5px solid var(--sea);background:transparent;color:var(--deep);
+ font:400 17px Heebo,sans-serif;padding:12px 34px;border-radius:30px;cursor:pointer;min-height:44px}
+body.live .end{display:block}
+footer{text-align:center;font-size:13px;color:var(--soft);line-height:1.6}
+footer a{color:var(--deep)}
+.wave{position:fixed;left:0;right:0;bottom:0;height:120px;z-index:-1;opacity:.55}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>גל</h1>
+  <p class="hello" id="hello">היי שיר, אני כאן כשתצטרכי</p>
+</header>
+
+<main>
+  <button class="orb" id="orb" aria-label="לדבר עם גל"><span id="orbText">לדבר עם גל</span></button>
+  <p class="status" id="status" aria-live="polite"></p>
+  <button class="end" id="end">לסיים את השיחה</button>
+</main>
+
+<footer>
+  גל היא ליווי, לא תחליף לטיפול.<br>
+  בשעת מצוקה: ער"ן <a href="tel:1201">1201</a> · חירום: מד"א <a href="tel:101">101</a>
+</footer>
+
+<svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+  <path fill="#b7d8d1" d="M0 60 C240 20 480 100 720 60 C960 20 1200 100 1440 60 V120 H0Z"/>
+  <path fill="#9fcac1" opacity=".7" d="M0 85 C260 55 520 115 760 85 C1000 55 1220 110 1440 85 V120 H0Z"/>
+</svg>
+
+<script src="eleven.js"></script>
+<script>
+{
+const AGENT_ID = "agent_4001m8w6jg6aft7v4f794g83fzc7";
+const body = document.body, orb = document.getElementById("orb"), orbText = document.getElementById("orbText"),
+      status = document.getElementById("status"), endBtn = document.getElementById("end"), hello = document.getElementById("hello");
+let conv = null, busy = false;
+
+const h = new Date().getHours();
+hello.textContent = h < 5 ? "לילה שקט, שיר. אני כאן" : h < 12 ? "בוקר טוב שיר, אני כאן" : h < 18 ? "היי שיר, אני כאן כשתצטרכי" : "ערב טוב שיר, אני כאן";
+
+function setState(s, text, orbLabel) {
+  body.className = s;
+  status.textContent = text || "";
+  if (orbLabel) orbText.textContent = orbLabel;
+}
+
+async function start() {
+  if (busy || conv) return;
+  busy = true;
+  setState("connecting live", "מתחברת…", "רגע…");
+  try {
+    await navigator.mediaDevices.getUserMedia({ audio: true });
+  } catch (e) {
+    busy = false;
+    setState("", "צריך לאשר גישה למיקרופון כדי לדבר עם גל", "לדבר עם גל");
+    return;
+  }
+  try {
+    conv = await ElevenLabsClient.Conversation.startSession({
+      agentId: AGENT_ID,
+      onConnect: () => setState("listening live", "גל מקשיבה", "אני מקשיבה"),
+      onModeChange: ({ mode }) => {
+        if (!conv) return;
+        mode === "speaking" ? setState("speaking live", "גל מדברת", "") : setState("listening live", "גל מקשיבה", "אני מקשיבה");
+      },
+      onDisconnect: () => { conv = null; setState("", "השיחה הסתיימה. אפשר לחזור מתי שתרצי", "לדבר עם גל"); },
+      onError: () => { setState("", "משהו השתבש בחיבור. נסי שוב בעוד רגע", "לדבר עם גל"); }
+    });
+  } catch (e) {
+    conv = null;
+    setState("", "לא הצלחתי להתחבר. בדקי את האינטרנט ונסי שוב", "לדבר עם גל");
+  }
+  busy = false;
+}
+
+async function stop() {
+  const c = conv; conv = null;
+  setState("", "השיחה הסתיימה. אפשר לחזור מתי שתרצי", "לדבר עם גל");
+  if (c) { try { await c.endSession(); } catch (e) {} }
+}
+
+orb.addEventListener("click", () => { if (!conv) start(); });
+endBtn.addEventListener("click", stop);
+}
+</script>
+</body>
+</html>
